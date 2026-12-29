@@ -1,0 +1,11 @@
+:root { --accent: #FF6D00; --bg: #0f1220; --card: #151a2f; --text: #e6e9f2; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.site-header { text-align: center; padding: 24px 16px; }
+.subtitle { color: #9aa4bf; margin: 4px 0 0; }
+main { width: min(860px, 92%); margin: 0 auto 40px; display: grid; gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 18px; }
+.profile { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; }
+.profile img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent); object-fit: cover; background: #222941; }
+.badge, .accent-preview { display: inline-block; background: #2a1708; border: 1px solid var(--accent); color: #fff; border-radius: 999px; padding: 6px 12px; }
+@media (max-width: 640px) { .profile { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
