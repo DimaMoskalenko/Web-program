@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог відеоігор — Москаленко Дмитро, група ін-41\2 (ПР№2)</title>
+  <meta name="description" content="Семантичний каталог відеоігор: фільтри, картки з метаданими, адаптивні зображення та валідна розмітка HTML5." />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="#filters">Фільтри</a></li>
+        <li><a href="#catalog">Каталог ігор</a></li>
+        <li><a href="#notes">Примітки</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Каталог відеоігор</h1>
+    <p>Навчальна колекція ігор без візуального оформлення для перевірки семантики HTML5, доступності та валідності.</p>
+
+    <section id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Фільтри та пошук</h2>
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Параметри відбору каталогу</legend>
+
+          <p>
+            <label for="search-query">Пошук за назвою:</label>
+            <input type="search" id="search-query" name="q" placeholder="Наприклад, Elden Ring" />
+          </p>
+
+          <p>
+            <label for="genre-filter">Жанр / платформа:</label>
+            <select id="genre-filter" name="genre">
+              <option value="all">Усі</option>
+              <option value="rpg">RPG</option>
+              <option value="action">Action</option>
+              <option value="indie">Indie</option>
+              <option value="strategy">Strategy</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="min-hours">Мінімальний час проходження (год):</label>
+            <input type="number" id="min-hours" name="minHours" min="0" max="500" step="1" value="0" />
+          </p>
+
+          <p>
+            <label for="sort-by">Сортування:</label>
+            <select id="sort-by" name="sort">
+              <option value="title">За назвою</option>
+              <option value="hours-desc">За тривалістю (спадання)</option>
+              <option value="year-desc">За роком виходу</option>
+            </select>
+          </p>
+
+          <p>
+            <label>
+              <input type="checkbox" id="completed-only" name="completed" value="1" />
+              Лише пройдені ігри
+            </label>
+          </p>
+
+          <button type="submit">Застосувати</button>
+          <button type="reset">Скинути</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Список карток каталогу</h2>
+
+      <ul>
+        <li>
+          <article aria-labelledby="game-1-title">
+            <h3 id="game-1-title">The Witcher 3: Wild Hunt</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                fetchpriority="high"
+                alt="Обкладинка гри The Witcher 3: Wild Hunt"
+                title="The Witcher 3: Wild Hunt — RPG"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>RPG</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2015-05-19">19 травня 2015</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="115">115 год</data></dd>
+              <dt>Статус</dt><dd>Пройдено</dd>
+            </dl>
+            <p>Сюжетна рольова гра у відкритому світі про відьмака Ґеральта, полювання на чудовиськ і вибір із наслідками.</p>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-2-title">
+            <h3 id="game-2-title">Elden Ring</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                loading="lazy"
+                alt="Обкладинка гри Elden Ring"
+                title="Elden Ring — Action RPG"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Action</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2022-02-25">25 лютого 2022</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="95">95 год</data></dd>
+              <dt>Статус</dt><dd>У процесі</dd>
+            </dl>
+            <p>Екшен-RPG з великим безшовним світом, складними босами та свободою побудови білдів.</p>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-3-title">
+            <h3 id="game-3-title">Hades</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                loading="lazy"
+                alt="Обкладинка гри Hades"
+                title="Hades — Indie roguelike"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Indie</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2020-09-17">17 вересня 2020</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="32">32 год</data></dd>
+              <dt>Статус</dt><dd>Пройдено</dd>
+            </dl>
+            <p>Динамічний інді-рогалик про спроби втечі з підземного світу з швидкими забігами та варіативними благословеннями.</p>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-4-title">
+            <h3 id="game-4-title">Factorio</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                loading="lazy"
+                alt="Обкладинка гри Factorio"
+                title="Factorio — Strategy / Automation"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Strategy</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2020-08-14">14 серпня 2020</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="140">140 год</data></dd>
+              <dt>Статус</dt><dd>У процесі</dd>
+            </dl>
+            <p>Стратегія автоматизації виробництва, де потрібно проєктувати логістичні лінії, балансувати ресурси та оборону.</p>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-5-title">
+            <h3 id="game-5-title">Cyberpunk 2077</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                loading="lazy"
+                alt="Обкладинка гри Cyberpunk 2077"
+                title="Cyberpunk 2077 — RPG"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>RPG</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2020-12-10">10 грудня 2020</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="65">65 год</data></dd>
+              <dt>Статус</dt><dd>Пройдено</dd>
+            </dl>
+            <p>Науково-фантастична RPG у Найт-Сіті з акцентом на кіберімпланти, тактичний бій і нелінійні квести.</p>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-6-title">
+            <h3 id="game-6-title">Hollow Knight</h3>
+            <figure>
+              <img
+                src="./assets/img/game-placeholder.svg"
+                srcset="./assets/img/game-placeholder.svg 400w, ./assets/img/game-placeholder.svg 800w"
+                sizes="(max-width: 640px) 100vw, 360px"
+                width="800"
+                height="450"
+                loading="lazy"
+                alt="Обкладинка гри Hollow Knight"
+                title="Hollow Knight — Indie / Metroidvania"
+              />
+              <figcaption>Обкладинка та ключові параметри видання</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Indie</dd>
+              <dt>Рік виходу</dt><dd><time datetime="2017-02-24">24 лютого 2017</time></dd>
+              <dt>Орієнтовний час проходження</dt><dd><data value="45">45 год</data></dd>
+              <dt>Статус</dt><dd>Не пройдено</dd>
+            </dl>
+            <p>Метроїдванія з дослідженням підземного королівства, точною бойовою системою та ручною графікою.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Примітки до каталогу</h2>
+    <p>У наступних лабораторних роботах до цього каркаса буде підключено CSS-оформлення, фільтрацію через JavaScript та роботу з REST API.</p>
+    <blockquote>«Хороша розмітка працює ще до того, як з'явиться перший рядок CSS.»</blockquote>
+  </aside>
+
+  <footer id="contacts">
+    <p>Автор: Москаленко Дмитро, група ін-41\2 | Репозиторій: <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a></p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 2, Клієнтські технології Web-програмування.</small></p>
+  </footer>
+</body>
+</html>
