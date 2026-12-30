@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — Каталог відеоігор</title>
+  <meta name="description" content="Каталог відеоігор (Варіант 7): списки, фільтри, картки з посиланнями на сторінку деталей та навігація без CSS." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html" aria-current="page">Каталог</a></li>
+        <li><a href="./details.html">Деталі гри</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Каталог відеоігор</h1>
+    <p>Навчальна колекція ігор без CSS. Оберіть назву гри в картці, щоб перейти до сторінки деталей і форми відгуку.</p>
+
+    <section id="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Фільтри та пошук</h2>
+      <form id="catalog-filter-form" action="./index.html" method="get">
+        <fieldset>
+          <legend>Параметри відбору</legend>
+          <p>
+            <label for="filter-q">Пошук за назвою:</label>
+            <input id="filter-q" name="title" type="search" autocomplete="off" />
+          </p>
+          <p>
+            <label for="filter-category">Категорія:</label>
+            <select id="filter-category" name="category">
+              <option value="">Усі</option>
+              <option value="rpg">RPG</option>
+              <option value="action">Action</option>
+              <option value="battle-royale">Battle Royale</option>
+              <option value="strategy">Strategy</option>
+              <option value="indie">Indie</option>
+            </select>
+          </p>
+          <button type="submit">Застосувати</button>
+          <button type="reset">Скинути</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Список карток каталогу</h2>
+      <ul>
+        <li id="category-rpg">
+          <article aria-labelledby="game-1-title">
+            <h3 id="game-1-title"><a href="./details.html">The Witcher 3: Wild Hunt</a></h3>
+            <figure>
+              <img src="./images/witcher3.webp" width="800" height="450" fetchpriority="high" alt="Скріншот із гри The Witcher 3: Wild Hunt" />
+              <figcaption>Кадр із відкритого світу гри</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>RPG</dd>
+              <dt>Тривалість</dt><dd><data value="115">115 год</data></dd>
+              <dt>Дата додавання</dt><dd><time datetime="2015-05-19">19 травня 2015</time></dd>
+              <dt>Наявність</dt><dd>В наявності</dd>
+            </dl>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-2-title">
+            <h3 id="game-2-title"><a href="./details.html">Elden Ring</a></h3>
+            <figure>
+              <img src="./images/elden-ring.webp" width="800" height="450" loading="lazy" alt="Арт до гри Elden Ring" />
+              <figcaption>Офіційний арт проєкту</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Action</dd>
+              <dt>Тривалість</dt><dd><data value="95">95 год</data></dd>
+              <dt>Дата додавання</dt><dd><time datetime="2022-02-25">25 лютого 2022</time></dd>
+              <dt>Наявність</dt><dd>В наявності</dd>
+            </dl>
+          </article>
+        </li>
+
+        <li>
+          <article aria-labelledby="game-3-title">
+            <h3 id="game-3-title"><a href="./details.html">Free Fire</a></h3>
+            <figure>
+              <img src="./images/free-fire.webp" width="800" height="450" loading="lazy" alt="Скріншот ігрового процесу Free Fire" />
+              <figcaption>Ігровий кадр у режимі Battle Royale</figcaption>
+            </figure>
+            <dl>
+              <dt>Категорія</dt><dd>Battle Royale</dd>
+              <dt>Тривалість</dt><dd><data value="25">25 год</data></dd>
+              <dt>Дата додавання</dt><dd><time datetime="2017-12-04">4 грудня 2017</time></dd>
+              <dt>Наявність</dt><dd>В наявності</dd>
+            </dl>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>
+      Автор: Москаленко Дмитро, група ін-41\2 |
+      <a href="./admin.html">Адміністрування (навчальна імітація)</a> |
+      <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+    </p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 4.</small></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про проєкт — Каталог відеоігор</title>
+  <meta name="description" content="Інформація про навчальний проєкт «Каталог відеоігор», інструкція користування, медіа та часті запитання." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./details.html">Деталі гри</a></li>
+        <li><a href="./about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Про проєкт</h1>
+    <p>Навчальний каталог відеоігор (Варіант 7) без CSS та власного JavaScript.</p>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Часті запитання</h2>
+      <details name="faq-group" open>
+        <summary>Чи захищена сторінка admin.html?</summary>
+        <p>Ні, у статичному проєкті це навчальна імітація; реальний контроль доступу виконується на сервері.</p>
+      </details>
+      <details name="faq-group">
+        <summary>Чому форми надсилаються методом GET?</summary>
+        <p>Статичний сервер не обробляє POST-запити, тому GET дозволяє побачити передані параметри в адресному рядку та DevTools.</p>
+      </details>
+      <details name="faq-group">
+        <summary>Де зберігається словник полів моделі?</summary>
+        <p>У звіті ЛР№4 та атрибутах name форм; ті самі ключі перейдуть у JS, TypeScript і JSON API.</p>
+      </details>
+    </section>
+
+    <address>Москаленко Дмитро, група ін-41\2, СумДУ</address>
+  </main>
+
+  <footer id="contacts">
+    <p>
+      Автор: Москаленко Дмитро, група ін-41\2 |
+      <a href="./admin.html">Адміністрування (навчальна імітація)</a> |
+      <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+    </p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 4.</small></p>
+  </footer>
+</body>
+</html>
