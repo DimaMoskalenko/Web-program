@@ -42,7 +42,7 @@
   :root {
     color-scheme: light dark;
 
-    /* Кольорові токени (світла тема за замовчуванням) */
+    /* Кольорові токени (світла тема) */
     --color-bg: #f6f7fb;
     --color-surface: #ffffff;
     --color-surface-muted: #eef1f7;
@@ -110,17 +110,9 @@
     margin-block: var(--space-l) var(--space-s);
   }
 
-  h1 {
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-  }
-
-  h3 {
-    font-size: 1.2rem;
-  }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.2rem; }
 
   p,
   ul,
@@ -158,9 +150,8 @@
 }
 
 @layer components {
-  /* Шапка, навігація та підвал */
-  .site-header,
-  .site-footer {
+  header,
+  footer {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
@@ -169,7 +160,7 @@
     box-shadow: var(--shadow-card);
   }
 
-  .site-nav ul {
+  nav ul {
     list-style: none;
     padding-inline-start: 0;
     display: flex;
@@ -177,21 +168,20 @@
     gap: var(--space-s) var(--space-m);
   }
 
-  .site-nav a {
+  nav a {
     display: inline-block;
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--radius-s);
     text-decoration: none;
   }
 
-  .site-nav a[aria-current="page"] {
+  nav a[aria-current="page"] {
     background-color: var(--color-accent);
     color: var(--color-accent-contrast);
     font-weight: 700;
   }
 
-  /* Хлібні крихти */
-  .breadcrumbs ol {
+  nav[aria-label="Хлібні крихти"] ol {
     list-style: none;
     padding-inline-start: 0;
     display: flex;
@@ -199,23 +189,13 @@
     gap: var(--space-xs);
   }
 
-  .breadcrumbs li + li::before {
+  nav[aria-label="Хлібні крихти"] li + li::before {
     content: "/";
     margin-inline-end: var(--space-xs);
     color: var(--color-text-muted);
   }
 
-  .breadcrumbs [aria-current="page"] {
-    color: var(--color-text-muted);
-    font-weight: 600;
-  }
-
-  /* Картки каталогу */
-  .catalog-list {
-    list-style: none;
-    padding-inline-start: 0;
-  }
-
+  article,
   .game-card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -225,11 +205,6 @@
     box-shadow: var(--shadow-card);
   }
 
-  .game-card__title a {
-    text-decoration: none;
-  }
-
-  .game-card__badge,
   [data-category] {
     display: inline-block;
     padding: 0.15rem 0.6rem;
@@ -240,7 +215,6 @@
     font-weight: 600;
   }
 
-  /* Список визначень */
   dl dt {
     font-weight: 700;
     color: var(--color-text-muted);
@@ -251,7 +225,6 @@
     margin-inline-start: var(--space-m);
   }
 
-  /* Таблиці даних */
   table {
     inline-size: 100%;
     border-collapse: collapse;
@@ -280,13 +253,11 @@
     background-color: var(--color-surface-muted);
   }
 
-  td data,
-  th[scope="row"] + td data {
+  td data {
     font-variant-numeric: tabular-nums;
     font-family: var(--font-mono);
   }
 
-  /* Блоки <details> / <summary> */
   details {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -304,7 +275,6 @@
     color: var(--color-accent);
   }
 
-  /* Форми та стани */
   fieldset {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
