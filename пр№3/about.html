@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про проєкт — Каталог відеоігор</title>
+  <meta name="description" content="Інформація про навчальний проєкт «Каталог відеоігор», інструкція користування, медіа та часті запитання." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./details.html">Деталі гри</a></li>
+        <li><a href="./about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Про проєкт</h1>
+    <p>Мета каталогу — продемонструвати багатосторінкову семантичну HTML5-розмітку (Варіант 7: Відеоігри) без CSS, з доступними таблицями, медіа та навігацією.</p>
+
+    <section id="how-to-use" aria-labelledby="how-to-use-heading">
+      <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
+      <ol>
+        <li>Відкрийте сторінку <a href="./index.html">Каталог</a> та перегляньте перелік карток.</li>
+        <li>За потреби скористайтеся формою фільтрів і пошуку.</li>
+        <li>Натисніть на назву гри, щоб відкрити сторінку деталей і системних вимог.</li>
+        <li>Використовуйте хлібні крихти або меню навігації для повернення між сторінками.</li>
+      </ol>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">Можливості в наступних роботах</h2>
+      <ul>
+        <li>Каскадні таблиці стилів (CSS) для сіток, карток і станів фокусу.</li>
+        <li>Динамічне підвантаження даних картки на <code>details.html</code> через JavaScript.</li>
+        <li>Жива фільтрація, пошук і сортування каталогу на клієнті.</li>
+        <li>Інтеграція із зовнішнім REST API.</li>
+      </ul>
+    </section>
+
+    <section id="media" aria-labelledby="media-heading">
+      <h2 id="media-heading">Запис ігрового процесу</h2>
+      <video controls width="640" height="360" preload="metadata" poster="./images/witcher3.webp">
+        <source src="./media/overview.webm" type="video/webm" />
+        <source src="./media/overview.mp4" type="video/mp4" />
+        <track kind="captions" src="./media/overview.uk.vtt" srclang="uk" label="Українська" default />
+        <p>Ваш браузер не підтримує відтворення відео. <a href="./media/overview.mp4">Завантажте відеофайл</a> або перегляньте <a href="./media/overview.uk.vtt">субтитри WebVTT</a>.</p>
+      </video>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Часті запитання</h2>
+
+      <details name="faq-group" open>
+        <summary>Чи використовується CSS у цій лабораторній роботі?</summary>
+        <p>Ні, усі три сторінки виконано виключно засобами HTML5 без підключення таблиць стилів.</p>
+      </details>
+
+      <details name="faq-group">
+        <summary>Чому на картках 4–6 стоять заглушки?</summary>
+        <p>Для демонстрації роботи з локальними ресурсами та підготовки до майбутнього наповнення каталогу.</p>
+      </details>
+
+      <details name="faq-group">
+        <summary>Як працюють посилання на деталі всіх карток?</summary>
+        <p>На цьому етапі всі картки ведуть на <code>details.html</code> за відносним шляхом; динамічну підстановку ідентифікатора буде додано в темі JavaScript.</p>
+      </details>
+    </section>
+
+    <section id="author-contacts" aria-labelledby="author-contacts-heading">
+      <h2 id="author-contacts-heading">Контакти автора</h2>
+      <address>
+        Москаленко Дмитро, група ін-41\2, СумДУ<br />
+        Репозиторій: <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+      </address>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>Автор: Москаленко Дмитро, група ін-41\2 | Репозиторій: <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a></p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 3.</small></p>
+  </footer>
+</body>
+</html>
