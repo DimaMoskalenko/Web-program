@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Адміністрування — Каталог відеоігор</title>
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу відеоігор: таблиця елементів та форма додавання нового елемента." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./details.html">Деталі гри</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Адміністрування каталогу відеоігор</h1>
+    <p>Це навчальна імітація адміністративного інтерфейсу у статичному проєкті. Без серверної перевірки прав доступу сторінка не є захищеною.</p>
+
+    <section id="items-table" aria-labelledby="items-table-heading">
+      <h2 id="items-table-heading">Таблиця елементів каталогу</h2>
+      <table>
+        <caption>Перелік ігор у каталозі</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Категорія</th>
+            <th scope="col">Час проходження (год)</th>
+            <th scope="col">Наявність</th>
+            <th scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">The Witcher 3: Wild Hunt</th>
+            <td>RPG</td>
+            <td><data value="115">115</data></td>
+            <td>Є в наявності</td>
+            <td><a href="./admin-edit.html">Редагувати The Witcher 3: Wild Hunt</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Elden Ring</th>
+            <td>Action</td>
+            <td><data value="95">95</data></td>
+            <td>Є в наявності</td>
+            <td><a href="./admin-edit.html">Редагувати Elden Ring</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Free Fire</th>
+            <td>Battle Royale</td>
+            <td><data value="25">25</data></td>
+            <td>Немає</td>
+            <td><a href="./admin-edit.html">Редагувати Free Fire</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="add-item" aria-labelledby="add-item-heading">
+      <h2 id="add-item-heading">Додавання нового елемента</h2>
+      <form id="item-form" action="./admin.html" method="get" autocomplete="on">
+        <fieldset>
+          <legend>Основні дані</legend>
+
+          <p>
+            <label for="item-title">Назва гри</label>
+            <input id="item-title" name="title" type="text" required minlength="2" maxlength="120" autocomplete="off" aria-describedby="item-title-hint" />
+            <span id="item-title-hint">Від 2 до 120 символів.</span>
+          </p>
+
+          <p>
+            <label for="item-code">Код елемента</label>
+            <input id="item-code" name="itemCode" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" autocomplete="off" aria-describedby="item-code-hint" />
+            <span id="item-code-hint">Формат: 2–4 великі літери, дефіс і 3 цифри (наприклад, RPG-101).</span>
+          </p>
+
+          <p>
+            <label for="item-cover-url">Посилання на обкладинку (URL)</label>
+            <input id="item-cover-url" name="coverUrl" type="url" required aria-describedby="item-cover-url-hint" />
+            <span id="item-cover-url-hint">Повна адреса у форматі https://...</span>
+          </p>
+
+          <p>
+            <label for="item-cover-file">Або локальний файл обкладинки</label>
+            <input id="item-cover-file" name="coverFile" type="file" accept="image/webp,image/png,image/jpeg" aria-describedby="item-cover-file-hint" />
+            <span id="item-cover-file-hint">У GET-запиті передається лише ім'я файлу, без вмісту.</span>
+          </p>
+
+          <p>
+            <label for="item-category">Категорія</label>
+            <select id="item-category" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option value="rpg">RPG</option>
+              <option value="action">Action</option>
+              <option value="battle-royale">Battle Royale</option>
+              <option value="strategy">Strategy</option>
+              <option value="indie">Indie</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="item-platform">Платформа</label>
+            <select id="item-platform" name="platform" required>
+              <option value="">Оберіть платформу</option>
+              <optgroup label="ПК">
+                <option value="pc-steam">PC (Steam)</option>
+                <option value="pc-gog">PC (GOG)</option>
+              </optgroup>
+              <optgroup label="Консолі">
+                <option value="ps5">PlayStation 5</option>
+                <option value="xbox-series">Xbox Series X|S</option>
+              </optgroup>
+              <optgroup label="Мобільні">
+                <option value="android">Android</option>
+                <option value="ios">iOS</option>
+              </optgroup>
+            </select>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Опис і наявність</legend>
+
+          <p>
+            <label for="item-playtime">Орієнтовний час проходження (год)</label>
+            <input id="item-playtime" name="playtimeHours" type="number" required min="1" max="1000" step="1" value="20" aria-describedby="item-playtime-hint" />
+            <span id="item-playtime-hint">Ціле число від 1 до 1000.</span>
+          </p>
+
+          <p>
+            <label for="item-added-at">Дата додавання</label>
+            <input id="item-added-at" name="addedAt" type="date" required min="1990-01-01" max="2030-12-31" />
+          </p>
+
+          <p>
+            <label for="item-description">Опис</label>
+            <textarea id="item-description" name="description" rows="4" required minlength="10" maxlength="600" aria-describedby="item-description-hint"></textarea>
+            <span id="item-description-hint">Від 10 до 600 символів.</span>
+          </p>
+
+          <p>
+            <label>
+              <input id="item-in-stock" name="inStock" type="checkbox" value="1" />
+              Є в наявності
+            </label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Додати</button>
+          <button type="reset">Очистити</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>
+      Автор: Москаленко Дмитро, група ін-41\2 |
+      <a href="./admin.html" aria-current="page">Адміністрування (навчальна імітація)</a> |
+      <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+    </p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 4.</small></p>
+  </footer>
+</body>
+</html>
