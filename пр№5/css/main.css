@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Лабораторна робота № 5 — Варіант 7 (Відеоігри)
+   Каскадні шари: reset -> base -> components -> utilities
+   ========================================================================== */
+
+@layer reset, base, components, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Кольорові токени (світла тема за замовчуванням) */
+    --color-bg: #f6f7fb;
+    --color-surface: #ffffff;
+    --color-surface-muted: #eef1f7;
+    --color-text: #141824;
+    --color-text-muted: #4b5568;
+    --color-accent: #5b21b6;
+    --color-accent-contrast: #ffffff;
+    --color-border: #64748b;
+    --color-focus: #0ea5e9;
+    --color-error: #b91c1c;
+    --color-success: #0f766e;
+
+    /* Типографіка */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Шкала відступів (rem) */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Радіуси та тіні */
+    --radius-s: 0.375rem;
+    --radius-m: 0.75rem;
+    --radius-pill: 999px;
+    --shadow-card: 0 2px 10px rgb(20 24 36 / 0.08);
+    --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-focus) 35%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #0b0e17;
+      --color-surface: #131826;
+      --color-surface-muted: #1b2234;
+      --color-text: #eef2ff;
+      --color-text-muted: #a5b4fc;
+      --color-accent: #22d3ee;
+      --color-accent-contrast: #061018;
+      --color-border: #475569;
+      --color-focus: #38bdf8;
+      --color-error: #f87171;
+      --color-success: #34d399;
+      --shadow-card: 0 4px 18px rgb(0 0 0 / 0.45);
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-inline: var(--space-m);
+    padding-block: var(--space-l);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    margin-block: var(--space-l) var(--space-s);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  figure,
+  table,
+  form {
+    margin-block: 0 var(--space-m);
+  }
+
+  main :is(p, li, dd) {
+    max-inline-size: 65ch;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-focus);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}
+
+@layer components {
+  /* Шапка, навігація та підвал */
+  .site-header,
+  .site-footer {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-m) var(--space-l);
+    margin-block: var(--space-m);
+    box-shadow: var(--shadow-card);
+  }
+
+  .site-nav ul {
+    list-style: none;
+    padding-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-s);
+    text-decoration: none;
+  }
+
+  .site-nav a[aria-current="page"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 700;
+  }
+
+  /* Хлібні крихти */
+  .breadcrumbs ol {
+    list-style: none;
+    padding-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .breadcrumbs li + li::before {
+    content: "/";
+    margin-inline-end: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* Картки каталогу */
+  .catalog-list {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  .game-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-l);
+    margin-block-end: var(--space-l);
+    box-shadow: var(--shadow-card);
+  }
+
+  .game-card__title a {
+    text-decoration: none;
+  }
+
+  .game-card__badge,
+  [data-category] {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Список визначень */
+  dl dt {
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-s);
+  }
+
+  dl dd {
+    margin-inline-start: var(--space-m);
+  }
+
+  /* Таблиці даних */
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  caption {
+    text-align: start;
+    font-weight: 700;
+    margin-block-end: var(--space-s);
+  }
+
+  th,
+  td {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  thead th {
+    background-color: var(--color-surface-muted);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: var(--color-surface-muted);
+  }
+
+  td data,
+  th[scope="row"] + td data {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+
+  /* Блоки <details> / <summary> */
+  details {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m);
+    margin-block-end: var(--space-s);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  summary::marker {
+    color: var(--color-accent);
+  }
+
+  /* Форми та стани */
+  fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-m) var(--space-l);
+    margin-block-end: var(--space-l);
+    background-color: var(--color-surface);
+  }
+
+  legend {
+    padding-inline: var(--space-s);
+    font-weight: 700;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-block-end: var(--space-xs);
+  }
+
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-weight: 500;
+    margin-inline-end: var(--space-m);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select,
+  textarea {
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    padding: var(--space-s) 0.75rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-bg);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-accent);
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  [id$="-hint"] {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-block-start: var(--space-xs);
+  }
+
+  :is(input, select, textarea):user-invalid {
+    border-color: var(--color-error);
+    border-width: 2.5px;
+    background-color: color-mix(in srgb, var(--color-error) 8%, var(--color-surface));
+  }
+
+  button[type="submit"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-l);
+    font-weight: 700;
+    cursor: pointer;
+    margin-inline-end: var(--space-s);
+  }
+
+  button[type="reset"] {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-l);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:hover {
+    filter: brightness(1.06);
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
