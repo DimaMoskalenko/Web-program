@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dimamoskalenko.github.io/Web-program/пр№17/sitemap.xml
