@@ -1,0 +1,8 @@
+Коміт: 1e1a734 (lab8: finalize variant 7 dynamic catalog and details) -> origin/main
+Модулі JS: actions.js, card.js, catalog.js, data.js, details-page.js, details.js, dom.js, format.js, main.js (OK, без innerHTML / insertAdjacentHTML)
+Локальний сервер (python3 -m http.server 5508, PID 27008):
+  /index.html -> HTTP 200
+  /details.html?id=g1 -> HTTP 200
+  /details.html?id=unknown -> HTTP 200
+  /css/main.css -> HTTP 200
+  /js/main.js -> HTTP 200
