@@ -3,10 +3,8 @@ import { getNativeMessage } from './messages.js';
 export function showFieldError(form, name, message) {
   const errorEl = form.querySelector(`[data-error-for="${name}"]`);
   if (errorEl) errorEl.textContent = message;
-
   const field = form.elements.namedItem(name);
   if (!field) return;
-
   if (field instanceof RadioNodeList) {
     for (const el of field) el.setAttribute('aria-invalid', 'true');
   } else {
@@ -17,10 +15,8 @@ export function showFieldError(form, name, message) {
 export function clearFieldError(form, name) {
   const errorEl = form.querySelector(`[data-error-for="${name}"]`);
   if (errorEl) errorEl.textContent = '';
-
   const field = form.elements.namedItem(name);
   if (!field) return;
-
   if (field instanceof RadioNodeList) {
     for (const el of field) el.removeAttribute('aria-invalid');
   } else {
@@ -31,30 +27,22 @@ export function clearFieldError(form, name) {
 export function validateField(field, rules, context) {
   const name = field.name;
   if (!name) return '';
-
-  if (typeof field.setCustomValidity === 'function') {
-    field.setCustomValidity('');
-  }
+  if (typeof field.setCustomValidity === 'function') field.setCustomValidity('');
 
   let message = '';
   if (typeof field.checkValidity === 'function' && !field.checkValidity()) {
     message = getNativeMessage(field);
   }
-
   if (!message) {
-    const fieldRules = rules[name] ?? [];
-    for (const rule of fieldRules) {
+    for (const rule of rules[name] ?? []) {
       const res = rule(field.value, context);
       if (res) {
         message = res;
-        if (typeof field.setCustomValidity === 'function') {
-          field.setCustomValidity(message);
-        }
+        if (typeof field.setCustomValidity === 'function') field.setCustomValidity(message);
         break;
       }
     }
   }
-
   return message;
 }
 
@@ -64,10 +52,8 @@ export function renderErrorSummary(summaryEl, errors) {
     summaryEl.replaceChildren();
     return;
   }
-
   const heading = document.createElement('h2');
   heading.textContent = `У формі є помилки: ${errors.length}`;
-
   const list = document.createElement('ul');
   for (const err of errors) {
     const li = document.createElement('li');
@@ -77,7 +63,6 @@ export function renderErrorSummary(summaryEl, errors) {
     li.append(a);
     list.append(li);
   }
-
   summaryEl.replaceChildren(heading, list);
   summaryEl.hidden = false;
   summaryEl.tabIndex = -1;
@@ -90,15 +75,11 @@ export function validateForm(form, rules, buildContext, summaryEl) {
   const seenGroups = new Set();
 
   for (const el of Array.from(form.elements)) {
-    if (!el.name || el.disabled || el.type === 'submit' || el.type === 'reset' || el.type === 'button') {
-      continue;
-    }
-
+    if (!el.name || el.disabled || ['submit', 'reset', 'button'].includes(el.type)) continue;
     if (el.type === 'radio' && el.name === 'category') {
       if (seenGroups.has('category')) continue;
       seenGroups.add('category');
     }
-
     const msg = validateField(el, rules, context);
     if (msg) {
       showFieldError(form, el.name, msg);
@@ -109,14 +90,14 @@ export function validateForm(form, rules, buildContext, summaryEl) {
     }
   }
 
-  const platformMsg = rules.platforms
-    ? rules.platforms.map((fn) => fn('', context)).find(Boolean) ?? ''
-    : '';
-  if (platformMsg) {
-    showFieldError(form, 'platforms', platformMsg);
-    errors.push({ id: 'platforms-group', name: 'platforms', label: 'Платформи', message: platformMsg });
-  } else if (form.querySelector('[data-error-for="platforms"]')) {
-    clearFieldError(form, 'platforms');
+  if (rules.platforms) {
+    const platformMsg = rules.platforms.map((fn) => fn('', context)).find(Boolean) ?? '';
+    if (platformMsg) {
+      showFieldError(form, 'platforms', platformMsg);
+      errors.push({ id: 'platforms-group', name: 'platforms', label: 'Платформи', message: platformMsg });
+    } else if (form.querySelector('[data-error-for="platforms"]')) {
+      clearFieldError(form, 'platforms');
+    }
   }
 
   if (summaryEl) renderErrorSummary(summaryEl, errors);

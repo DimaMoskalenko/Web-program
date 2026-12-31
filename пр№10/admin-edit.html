@@ -8,22 +8,20 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="./index.html">Каталог</a>
     <a href="./admin.html">Додати гру</a>
+    <a href="./admin-edit.html?id=g1" aria-current="page">Редагувати g1</a>
+    <a href="./admin-edit.html?id=unknown">Тест 404</a>
   </header>
   <main data-edit-container>
     <h1>Редагування відеогри</h1>
     <section class="error-summary" data-error-summary hidden></section>
-
     <form class="admin-form" data-edit-form>
       <input type="hidden" name="id" value="" />
-
       <div class="form-field">
         <label for="title">Назва гри</label>
         <input id="title" name="title" type="text" required minlength="2" maxlength="100" aria-describedby="title-error" />
         <p id="title-error" class="form-error" data-error-for="title"></p>
       </div>
-
       <fieldset id="platforms-group" class="form-field">
         <legend>Платформи</legend>
         <label><input type="checkbox" name="platforms" value="PC" /> PC</label>
@@ -32,7 +30,6 @@
         <label><input type="checkbox" name="platforms" value="Switch" /> Switch</label>
         <p class="form-error" data-error-for="platforms"></p>
       </fieldset>
-
       <div class="form-field">
         <label for="category">Категорія</label>
         <select id="category" name="category" required>
@@ -41,53 +38,44 @@
           <option value="Indie">Indie</option>
         </select>
       </div>
-
       <div class="form-field">
         <label for="releaseYear">Рік випуску</label>
         <input id="releaseYear" name="releaseYear" type="number" min="1970" max="2027" step="1" required aria-describedby="year-error" />
         <p id="year-error" class="form-error" data-error-for="releaseYear"></p>
       </div>
-
       <div class="form-field">
         <label for="price">Ціна, грн</label>
         <input id="price" name="price" type="number" min="1" max="10000" step="0.01" required aria-describedby="price-error" />
         <p id="price-error" class="form-error" data-error-for="price"></p>
       </div>
-
       <div class="form-field">
         <label for="playtimeHours">Час проходження, год</label>
         <input id="playtimeHours" name="playtimeHours" type="number" min="1" max="500" step="1" />
       </div>
-
       <div class="form-field">
         <label for="addedAt">Дата додавання</label>
         <input id="addedAt" name="addedAt" type="date" required aria-describedby="date-error" />
         <p id="date-error" class="form-error" data-error-for="addedAt"></p>
       </div>
-
       <div class="form-field">
         <label><input type="checkbox" name="inStock" /> В наявності</label>
       </div>
-
       <div class="form-field">
         <label for="description">Опис</label>
         <textarea id="description" name="description" required minlength="10" maxlength="1000" aria-describedby="desc-error"></textarea>
         <p id="desc-error" class="form-error" data-error-for="description"></p>
       </div>
-
       <div>
         <button type="submit">Зберегти зміни</button>
         <button type="reset">Скасувати зміни</button>
       </div>
     </form>
-
     <section class="preview-box">
       <h2>Попередній перегляд</h2>
       <div data-preview-card></div>
       <pre class="preview-json" data-preview-json></pre>
     </section>
   </main>
-
   <template id="game-card-template">
     <article class="game-card">
       <img class="game-card__media" width="300" height="400" alt="" />
@@ -108,7 +96,6 @@
       </div>
     </article>
   </template>
-
   <script type="module" src="./js/admin-edit-page.js"></script>
 </body>
 </html>

@@ -7,8 +7,7 @@ import { clearFieldError, showFieldError, validateForm } from './form-validation
 import { fillForm, formDataToItem } from './form-data.js';
 
 const container = requireElement(document, '[data-edit-container]');
-const id = new URLSearchParams(window.location.search).get('id');
-const game = findGameById(GAMES, id);
+const game = findGameById(GAMES, new URLSearchParams(window.location.search).get('id'));
 
 if (!game) {
   const wrap = document.createElement('article');
@@ -26,7 +25,6 @@ if (!game) {
 
   form.noValidate = true;
   fillForm(form, game);
-
   const shownErrors = new Set();
   const allRules = { ...ADMIN_RULES, platforms: [validateAtLeastOnePlatform] };
 
@@ -47,7 +45,6 @@ if (!game) {
     if (msg) { shownErrors.add(e.target.name); showFieldError(form, e.target.name, msg); }
     else { shownErrors.delete(e.target.name); clearFieldError(form, e.target.name); }
   });
-
   form.addEventListener('input', (e) => {
     if (e.target?.name && shownErrors.has(e.target.name)) {
       const msg = validateField(e.target, allRules, buildContext(form));
@@ -55,7 +52,6 @@ if (!game) {
       else { shownErrors.delete(e.target.name); clearFieldError(form, e.target.name); }
     }
   });
-
   form.addEventListener('reset', (e) => {
     e.preventDefault();
     shownErrors.clear();
@@ -64,7 +60,6 @@ if (!game) {
     for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
     fillForm(form, game);
   });
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validateForm(form, allRules, buildContext, summaryEl)) return;

@@ -16,10 +16,8 @@ export function validateTitleUnique(value, context) {
 }
 
 export function validateNotInFuture(value, context) {
-  if (!value) return '';
-  const today = context?.today;
-  if (!today) return '';
-  return value > today ? 'Дата додавання не може бути в майбутньому.' : '';
+  if (!value || !context?.today) return '';
+  return value > context.today ? 'Дата додавання не може бути в майбутньому.' : '';
 }
 
 export function validateReleaseYear(value, context) {
@@ -33,8 +31,7 @@ export function validateReleaseYear(value, context) {
 }
 
 export function validateAtLeastOnePlatform(_value, context) {
-  const platforms = context?.platforms ?? [];
-  return platforms.length > 0 ? '' : 'Оберіть щонайменше одну платформу.';
+  return (context?.platforms?.length ?? 0) > 0 ? '' : 'Оберіть щонайменше одну платформу.';
 }
 
 export function validateOptionalPhone(value) {

@@ -6,7 +6,6 @@ export function formDataToItem(formData, existingId = null) {
   const platforms = formData.getAll('platforms').map(String);
   const playtimeRaw = String(formData.get('playtimeHours') ?? '').trim();
   const codeRaw = collapseSpaces(formData.get('code') ?? '');
-
   return {
     id: existingId || String(formData.get('id') || crypto.randomUUID()),
     title: collapseSpaces(formData.get('title')),
@@ -40,20 +39,13 @@ export function fillForm(form, item) {
     shortSummary: item.shortSummary ?? '',
     description: item.description
   };
-
   for (const [name, value] of Object.entries(entries)) {
     const field = form.elements.namedItem(name);
     if (!field) continue;
-    if (field instanceof RadioNodeList) {
-      field.value = String(value);
-    } else {
-      field.value = String(value);
-    }
+    field.value = String(value);
   }
-
   const inStockEl = form.elements.namedItem('inStock');
   if (inStockEl && 'checked' in inStockEl) inStockEl.checked = Boolean(item.inStock);
-
   const selectedPlatforms = new Set(item.platforms ?? String(item.platform ?? '').split('/').map((s) => s.trim()));
   for (const cb of form.querySelectorAll('input[type="checkbox"][name="platforms"]')) {
     cb.checked = selectedPlatforms.has(cb.value);
