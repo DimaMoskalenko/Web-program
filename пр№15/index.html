@@ -1,1 +1,54 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каталог відеоігор — ЛР№15</title></head><body><h1>Каталог відеоігор (ЛР№15)</h1><div id="catalog"></div></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог відеоігор — пр№15</title>
+  <meta name="description" content="Каталог відеоігор з фільтрацією, адаптивними зображеннями та станами доступності.">
+  <link rel="canonical" href="https://dimamoskalenko.github.io/Web-program/пр№15/index.html">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+  <a class="visually-hidden" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <a href="index.html">Відеоігри</a>
+    <button class="site-header__menu-button button" type="button" popovertarget="site-nav">Меню</button>
+    <nav id="site-nav" class="site-nav" popover aria-label="Навігація">
+      <ul class="site-nav__list">
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="details.html?id=g1">Деталі</a></li>
+        <li><a href="admin.html">Адмін</a></li>
+      </ul>
+    </nav>
+  </header>
+  <aside class="filters-panel">
+    <fieldset>
+      <legend>Жанри</legend>
+      <div class="chips">
+        <button class="chip" type="button" aria-pressed="true">Усі</button>
+        <button class="chip" type="button" aria-pressed="false">RPG</button>
+        <button class="chip" type="button" aria-pressed="false">Action</button>
+      </div>
+    </fieldset>
+  </aside>
+  <main id="main" class="catalog-main" tabindex="-1">
+    <h1>Каталог відеоігор (пр№15)</h1>
+    <ul id="catalog-list" class="catalog__list" aria-busy="true">
+      <li class="card-skeleton" aria-hidden="true"></li>
+      <li class="card-skeleton" aria-hidden="true"></li>
+    </ul>
+  </main>
+  <footer class="site-footer">СумДУ · Варіант 7 · пр№15</footer>
+  <script type="module">
+    import { createCard } from './js/card.js';
+    import { updateWithTransition } from './js/motion.js';
+    const res = await fetch('./api/db.seed.json');
+    const db = await res.json();
+    const list = document.getElementById('catalog-list');
+    await updateWithTransition(() => {
+      list.replaceChildren(...(db.games || []).map((g, i) => createCard(g, i)));
+      list.setAttribute('aria-busy', 'false');
+    });
+  </script>
+</body>
+</html>

@@ -1,11 +1,6 @@
 export const PLATFORMS = ['PC', 'PS5', 'Xbox', 'Switch'] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
-export interface Requirement {
-  label: string;
-  value: string;
-}
-
 export interface GameItem {
   id: string;
   title: string;
@@ -17,7 +12,6 @@ export interface GameItem {
   platforms: readonly Platform[];
   description: string;
   inStock: boolean;
-  requirements?: readonly Requirement[];
 }
 
 export type NewGameItem = Omit<GameItem, 'id'>;

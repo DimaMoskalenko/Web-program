@@ -4,6 +4,14 @@ export class NetworkError extends Error {
     this.name = 'NetworkError';
   }
 }
+
+export class TimeoutError extends Error {
+  constructor(options?: ErrorOptions) {
+    super('Перевищено час очікування відповіді сервера', options);
+    this.name = 'TimeoutError';
+  }
+}
+
 export class HttpError extends Error {
   readonly status: number;
   constructor(status: number, path: string) {
@@ -12,6 +20,7 @@ export class HttpError extends Error {
     this.status = status;
   }
 }
+
 export class NotFoundError extends Error {
   readonly id: string;
   constructor(id: string) {
@@ -20,21 +29,16 @@ export class NotFoundError extends Error {
     this.id = id;
   }
 }
+
 export class ParseError extends Error {
   constructor(options?: ErrorOptions) {
     super('Некоректний формат відповіді сервера', options);
     this.name = 'ParseError';
   }
 }
+
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
-}
-
-export class TimeoutError extends Error {
-  constructor(options?: ErrorOptions) {
-    super('Перевищено час очікування відповіді сервера', options);
-    this.name = 'TimeoutError';
-  }
 }
 
 export function isTimeoutError(error: unknown): boolean {
