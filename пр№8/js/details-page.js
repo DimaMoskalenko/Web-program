@@ -4,8 +4,7 @@ import { findGameById, renderGameDetails, renderNotFound } from './details.js';
 
 const containerEl = requireElement(document, '[data-details-container]');
 const breadcrumbCurrentEl = document.querySelector('[data-breadcrumb-current]');
-const id = new URLSearchParams(window.location.search).get('id');
-const game = findGameById(GAMES, id);
+const game = findGameById(GAMES, new URLSearchParams(window.location.search).get('id'));
 
 if (!game) {
   document.title = 'Позицію не знайдено — Каталог відеоігор';

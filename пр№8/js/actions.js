@@ -1,15 +1,9 @@
 import { pluralize } from './format.js';
 
-const GAME_FORMS = {
-  one: 'гра',
-  few: 'гри',
-  many: 'ігор',
-  other: 'ігор'
-};
+const GAME_FORMS = { one: 'гра', few: 'гри', many: 'ігор', other: 'ігор' };
 
 export function updateFavoritesCounter(counterEl, count) {
-  const word = pluralize(count, GAME_FORMS);
-  counterEl.textContent = `У вибраному ${count} ${word}`;
+  counterEl.textContent = `У вибраному ${count} ${pluralize(count, GAME_FORMS)}`;
 }
 
 export function createCatalogClickHandler(container, counterEl) {
@@ -19,7 +13,6 @@ export function createCatalogClickHandler(container, counterEl) {
   return function handleCatalogClick(event) {
     const button = event.target.closest('[data-action]');
     if (!button || !container.contains(button)) return;
-
     const card = button.closest('.game-card');
     if (!card) return;
 

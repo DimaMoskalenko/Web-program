@@ -12,14 +12,12 @@ export function renderCatalog(items, container, template) {
     container.replaceChildren(createEmptyState('Каталог порожній.'));
     return 0;
   }
-
   const nodes = items.map((item) => {
     const li = document.createElement('li');
     li.className = 'catalog-item';
     li.append(createCard(item, template));
     return li;
   });
-
   container.replaceChildren(...nodes);
   return items.length;
 }

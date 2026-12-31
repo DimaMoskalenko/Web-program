@@ -762,21 +762,8 @@
 }
 
 @layer utilities {
-  [hidden] {
-    display: none;
-  }
-
-  .favorites-counter {
-    margin-inline-start: auto;
-    font-weight: 600;
-  }
-
-  [data-action="favorite"][aria-pressed="true"] {
-    outline: 2px solid currentColor;
-    font-weight: 700;
-  }
-
-  [data-action="toggle-description"][aria-expanded="true"] {
-    text-decoration: underline;
-  }
+  [hidden] { display: none; }
+  .favorites-counter { margin-inline-start: auto; font-weight: 600; }
+  [data-action="favorite"][aria-pressed="true"] { outline: 2px solid currentColor; font-weight: 700; }
+  [data-action="toggle-description"][aria-expanded="true"] { text-decoration: underline; }
 }
