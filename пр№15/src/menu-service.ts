@@ -1,6 +1,5 @@
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { GameItem, GameItemPatch, NewGameItem } from './types/game-item.js';
-
 export interface MenuService {
   getItems(signal?: AbortSignal): Promise<readonly GameItem[]>;
   getItem(id: string, signal?: AbortSignal): Promise<GameItem>;
