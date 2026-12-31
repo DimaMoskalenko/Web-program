@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редагування гри — ЛР№12</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html">Каталог</a>
+    <a href="./admin.html">Додати</a>
+  </header>
+  <main data-edit-container>
+    <h1>Редагування гри</h1>
+    <section data-error-summary hidden></section>
+    <form data-edit-form>
+      <label for="title">Назва</label>
+      <input id="title" name="title" type="text" required minlength="2" maxlength="100" />
+      <fieldset id="platforms-group">
+        <legend>Платформи</legend>
+        <label><input type="checkbox" name="platforms" value="PC" /> PC</label>
+        <label><input type="checkbox" name="platforms" value="PS5" /> PS5</label>
+        <label><input type="checkbox" name="platforms" value="Xbox" /> Xbox</label>
+        <label><input type="checkbox" name="platforms" value="Switch" /> Switch</label>
+      </fieldset>
+      <label for="category">Категорія</label>
+      <input id="category" name="category" type="text" required />
+      <label for="releaseYear">Рік</label>
+      <input id="releaseYear" name="releaseYear" type="number" min="1970" max="2027" required />
+      <label for="price">Ціна</label>
+      <input id="price" name="price" type="number" min="1" max="10000" step="0.01" required />
+      <label for="hoursToBeat">Години</label>
+      <input id="hoursToBeat" name="hoursToBeat" type="number" min="1" max="500" />
+      <label for="addedAt">Дата</label>
+      <input id="addedAt" name="addedAt" type="date" required />
+      <label><input type="checkbox" name="inStock" /> В наявності</label>
+      <label for="description">Опис</label>
+      <textarea id="description" name="description" required minlength="10"></textarea>
+      <button type="submit">Зберегти зміни</button>
+      <button type="reset">Скасувати зміни</button>
+    </form>
+    <div data-preview-card></div>
+    <pre data-preview-json></pre>
+  </main>
+  <template id="game-card-template">
+    <li class="catalog-item">
+      <article class="game-card">
+        <img class="game-card__media" width="300" height="400" alt="" />
+        <h2 class="game-card__title"></h2>
+        <div>
+          <span class="game-card__category"></span>
+          <span class="game-card__platform"></span>
+          <span class="game-card__stock"></span>
+        </div>
+        <p class="game-card__summary"></p>
+        <p class="game-card__description" hidden></p>
+        <div>
+          <data class="game-card__price"></data>
+          <time class="game-card__date"></time>
+          <button type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+          <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+          <button type="button" data-action="mark-completed" aria-pressed="false">Позначити пройденою</button>
+          <a class="game-card__link" href="./details.html">Детальніше</a>
+        </div>
+      </article>
+    </li>
+  </template>
+  <script type="module" src="./js/admin-edit-page.js"></script>
+</body>
+</html>

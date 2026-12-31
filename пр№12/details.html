@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Деталі гри — ЛР№12</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html">Каталог</a>
+    <a href="./details.html?id=unknown">Тест 404</a>
+  </header>
+  <main data-details-container></main>
+  <section>
+    <section data-feedback-summary hidden></section>
+    <p data-feedback-status aria-live="polite"></p>
+    <form data-feedback-form>
+      <label for="fb-email">Email</label>
+      <input id="fb-email" name="email" type="email" required />
+      <label for="fb-comment">Коментар</label>
+      <textarea id="fb-comment" name="comment" required minlength="10"></textarea>
+      <button type="submit">Надіслати</button>
+    </form>
+  </section>
+  <script type="module" src="./js/details-page.js"></script>
+  <script type="module" src="./js/feedback.js"></script>
+</body>
+</html>
