@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог відеоігор — жанри, ціни та платформи</title>
+  <meta name="description" content="Каталог відеоігор з фільтрацією за жанром, сортуванням, пагінацією та картками платформ.">
+  <link rel="canonical" href="https://dimamoskalenko.github.io/Web-program/пр№17/index.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог відеоігор">
+  <meta property="og:description" content="Каталог відеоігор з фільтрацією за жанром, цінами та платформами.">
+  <meta property="og:url" content="https://dimamoskalenko.github.io/Web-program/пр№17/index.html">
+  <meta property="og:image" content="https://dimamoskalenko.github.io/Web-program/пр№17/images/og-cover.webp">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Каталог відеоігор",
+    "numberOfItems": 3,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Відьмак 3: Дикий Гін", "url": "https://dimamoskalenko.github.io/Web-program/пр№17/details.html?id=g1" },
+      { "@type": "ListItem", "position": 2, "name": "Elden Ring", "url": "https://dimamoskalenko.github.io/Web-program/пр№17/details.html?id=g2" },
+      { "@type": "ListItem", "position": 3, "name": "Baldur's Gate 3", "url": "https://dimamoskalenko.github.io/Web-program/пр№17/details.html?id=g3" }
+    ]
+  }
+  </script>
+</head>
+<body class="page">
+  <a class="visually-hidden" href="#main-content">Перейти до змісту</a>
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html">Відеоігри</a>
+    <button class="site-header__menu-button" type="button" popovertarget="site-nav">Меню</button>
+    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="details.html?id=g1">Деталі</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="filters-panel" aria-label="Фільтри каталогу">
+    <form>
+      <label for="search-input">Пошук за назвою або описом</label>
+      <input id="search-input" type="search" placeholder="Наприклад, Elden Ring">
+      <fieldset>
+        <legend>Жанри</legend>
+        <div class="chips">
+          <button class="chip" type="button">Усі</button>
+          <button class="chip" type="button">RPG</button>
+          <button class="chip" type="button">Action</button>
+        </div>
+      </fieldset>
+    </form>
+  </aside>
+
+  <main id="main-content" class="catalog-main" tabindex="-1">
+    <h1>Каталог відеоігор</h1>
+    <div role="status" aria-live="polite" id="catalog-status"></div>
+    <ul id="catalog-list" class="catalog__list"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>СумДУ · Варіант 7 · ЛР№17</p>
+  </footer>
+</body>
+</html>

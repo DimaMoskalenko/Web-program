@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адміністрування каталогу відеоігор</title>
+  <meta name="description" content="Форма створення та редагування позицій каталогу відеоігор.">
+  <link rel="canonical" href="https://dimamoskalenko.github.io/Web-program/пр№17/admin.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Адміністрування каталогу відеоігор">
+  <meta property="og:description" content="Форма створення та редагування позицій каталогу відеоігор.">
+  <meta property="og:url" content="https://dimamoskalenko.github.io/Web-program/пр№17/admin.html">
+  <meta property="og:image" content="https://dimamoskalenko.github.io/Web-program/пр№17/images/og-cover.webp">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+  <a class="visually-hidden" href="#main-content">Перейти до змісту</a>
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html">Відеоігри</a>
+    <button class="site-header__menu-button" type="button" popovertarget="site-nav">Меню</button>
+    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="details.html?id=g1">Деталі</a></li>
+        <li><a href="admin.html" aria-current="page">Адміністрування</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="catalog-main" tabindex="-1">
+    <h1>Додавання позиції</h1>
+    <form aria-busy="false">
+      <label for="game-title">Назва гри</label>
+      <input id="game-title" name="title" type="text" required>
+      <label for="game-price">Ціна (грн)</label>
+      <input id="game-price" name="price" type="number" min="0" required>
+      <button type="submit">Зберегти</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>СумДУ · Варіант 7 · ЛР№17</p>
+  </footer>
+</body>
+</html>
