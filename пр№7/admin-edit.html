@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редагування: The Witcher 3: Wild Hunt — Каталог відеоігор</title>
+  <meta name="description" content="Навчальна форма редагування елемента каталогу відеоігор із початковими значеннями." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./details.html">Деталі гри</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <nav aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="./admin.html">Адміністрування</a></li>
+        <li aria-current="page">Редагування: The Witcher 3: Wild Hunt</li>
+      </ol>
+    </nav>
+
+    <h1>Редагування: The Witcher 3: Wild Hunt</h1>
+    <p>Навчальна форма редагування. Кнопка «Скасувати зміни» повертає початкові значення елемента.</p>
+
+    <form id="item-edit-form" action="./admin-edit.html" method="get" autocomplete="on">
+      <input type="hidden" name="id" value="game-1" />
+
+      <fieldset>
+        <legend>Основні дані</legend>
+
+        <p>
+          <label for="edit-title">Назва гри</label>
+          <input id="edit-title" name="title" type="text" required minlength="2" maxlength="120" value="The Witcher 3: Wild Hunt" aria-describedby="edit-title-hint" />
+          <span id="edit-title-hint">Від 2 до 120 символів.</span>
+        </p>
+
+        <p>
+          <label for="edit-code">Код елемента</label>
+          <input id="edit-code" name="itemCode" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" value="RPG-001" aria-describedby="edit-code-hint" />
+          <span id="edit-code-hint">Формат: 2–4 великі літери, дефіс і 3 цифри (наприклад, RPG-101).</span>
+        </p>
+
+        <p>
+          <label for="edit-cover-url">Посилання на обкладинку (URL)</label>
+          <input id="edit-cover-url" name="coverUrl" type="url" required value="https://example.com/images/witcher3.webp" aria-describedby="edit-cover-url-hint" />
+          <span id="edit-cover-url-hint">Повна адреса у форматі https://...</span>
+        </p>
+
+        <p>
+          <label for="edit-cover-file">Або новий файл обкладинки</label>
+          <input id="edit-cover-file" name="coverFile" type="file" accept="image/webp,image/png,image/jpeg" />
+        </p>
+
+        <p>
+          <label for="edit-category">Категорія</label>
+          <select id="edit-category" name="category" required>
+            <option value="">Оберіть категорію</option>
+            <option value="rpg" selected>RPG</option>
+            <option value="action">Action</option>
+            <option value="battle-royale">Battle Royale</option>
+            <option value="strategy">Strategy</option>
+            <option value="indie">Indie</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="edit-platform">Платформа</label>
+          <select id="edit-platform" name="platform" required>
+            <option value="">Оберіть платформу</option>
+            <optgroup label="ПК">
+              <option value="pc-steam" selected>PC (Steam)</option>
+              <option value="pc-gog">PC (GOG)</option>
+            </optgroup>
+            <optgroup label="Консолі">
+              <option value="ps5">PlayStation 5</option>
+              <option value="xbox-series">Xbox Series X|S</option>
+            </optgroup>
+            <optgroup label="Мобільні">
+              <option value="android">Android</option>
+              <option value="ios">iOS</option>
+            </optgroup>
+          </select>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Опис і наявність</legend>
+
+        <p>
+          <label for="edit-playtime">Орієнтовний час проходження (год)</label>
+          <input id="edit-playtime" name="playtimeHours" type="number" required min="1" max="1000" step="1" value="115" />
+        </p>
+
+        <p>
+          <label for="edit-added-at">Дата додавання</label>
+          <input id="edit-added-at" name="addedAt" type="date" required min="1990-01-01" max="2030-12-31" value="2015-05-19" />
+        </p>
+
+        <p>
+          <label for="edit-description">Опис</label>
+          <textarea id="edit-description" name="description" rows="4" required minlength="10" maxlength="600">Сюжетна рольова гра у відкритому світі про відьмака Ґеральта, полювання на чудовиськ та вибір із наслідками.</textarea>
+        </p>
+
+        <p>
+          <label>
+            <input id="edit-in-stock" name="inStock" type="checkbox" value="1" checked />
+            Є в наявності
+          </label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Зберегти зміни</button>
+        <button type="reset">Скасувати зміни</button>
+        <a href="./admin.html">Повернутися до адміністрування</a>
+      </p>
+    </form>
+  </main>
+
+  <footer id="contacts">
+    <p>
+      Автор: Москаленко Дмитро, група ін-41\2 |
+      <a href="./admin.html">Адміністрування (навчальна імітація)</a> |
+      <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+    </p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 4.</small></p>
+  </footer>
+</body>
+</html>
