@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог відеоігор — ЛР№16</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html">Відеоігри</a>
+    <button class="site-header__menu-button" type="button" popovertarget="site-nav">Меню</button>
+    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="details.html?id=g1">Деталі</a></li>
+        <li><a href="admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="filters-panel" aria-label="Фільтри">
+    <fieldset>
+      <legend>Жанри</legend>
+      <div class="chips">
+        <button class="chip" type="button">Усі</button>
+        <button class="chip" type="button">RPG</button>
+        <button class="chip" type="button">Action</button>
+        <button class="chip" type="button">Roguelike</button>
+      </div>
+    </fieldset>
+  </aside>
+
+  <main class="catalog-main">
+    <h1>Каталог відеоігор</h1>
+    <ul id="catalog-list" class="catalog__list"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>СумДУ · Варіант 7 · ЛР№16</p>
+  </footer>
+</body>
+</html>

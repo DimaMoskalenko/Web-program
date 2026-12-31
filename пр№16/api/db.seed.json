@@ -1,0 +1,26 @@
+{
+  "games": [
+    { "id": "g1", "title": "Відьмак 3: Дикий Гін", "genre": "RPG", "price": 599, "releaseYear": 2015, "completionHours": 110, "addedAt": "2026-01-10", "platforms": ["PC", "PS5", "Switch"], "description": "Відкритий світ та сюжетні рішення.", "inStock": true },
+    { "id": "g2", "title": "Elden Ring", "genre": "RPG", "price": 1499, "releaseYear": 2022, "completionHours": 95, "addedAt": "2026-01-14", "platforms": ["PC", "PS5", "Xbox"], "description": "Темне фентезі від FromSoftware.", "inStock": true },
+    { "id": "g3", "title": "Baldur's Gate 3", "genre": "RPG", "price": 899, "releaseYear": 2023, "completionHours": 120, "addedAt": "2026-01-18", "platforms": ["PC", "PS5"], "description": "Покрокова рольова гра за правилами D&D.", "inStock": true },
+    { "id": "g4", "title": "Cyberpunk 2077", "genre": "Action", "price": 999, "releaseYear": 2020, "completionHours": 65, "addedAt": "2026-01-22", "platforms": ["PC", "PS5", "Xbox"], "description": "Кіберпанк-екшн у Найт-Сіті.", "inStock": true },
+    { "id": "g5", "title": "Hollow Knight", "genre": "Metroidvania", "price": 349, "releaseYear": 2017, "completionHours": 42, "addedAt": "2026-01-25", "platforms": ["PC", "Switch", "PS5"], "description": "Атмосферна метроїдванія у підземному королівстві.", "inStock": true },
+    { "id": "g6", "title": "Hades II", "genre": "Roguelike", "price": 699, "releaseYear": 2024, "completionHours": 55, "addedAt": "2026-02-01", "platforms": ["PC", "Switch"], "description": "Динамічний рогалик за мотивами міфології.", "inStock": true },
+    { "id": "g7", "title": "Portal 2", "genre": "Puzzle", "price": 249, "releaseYear": 2011, "completionHours": 12, "addedAt": "2026-02-04", "platforms": ["PC", "Xbox"], "description": "Кооперативна та одиночна головоломка.", "inStock": true },
+    { "id": "g8", "title": "Factorio", "genre": "Strategy", "price": 649, "releaseYear": 2020, "completionHours": 160, "addedAt": "2026-02-09", "platforms": ["PC", "Switch"], "description": "Автоматизація виробничих ланцюгів.", "inStock": true },
+    { "id": "g9", "title": "God of War Ragnarök", "genre": "Action", "price": 1299, "releaseYear": 2022, "completionHours": 45, "addedAt": "2026-02-12", "platforms": ["PS5", "PC"], "description": "Скандинавська сага Кратоса та Атрея.", "inStock": true },
+    { "id": "g10", "title": "Disco Elysium", "genre": "RPG", "price": 499, "releaseYear": 2019, "completionHours": 38, "addedAt": "2026-02-15", "platforms": ["PC", "Switch", "PS5"], "description": "Детективна RPG без класичних боїв.", "inStock": false },
+    { "id": "g11", "title": "Celeste", "genre": "Platformer", "price": 299, "releaseYear": 2018, "completionHours": 16, "addedAt": "2026-02-18", "platforms": ["PC", "Switch", "Xbox"], "description": "Хардкорний платформер про сходження.", "inStock": true },
+    { "id": "g12", "title": "Stardew Valley", "genre": "Simulation", "price": 279, "releaseYear": 2016, "completionHours": 85, "addedAt": "2026-02-20", "platforms": ["PC", "Switch", "PS5", "Xbox"], "description": "Сільський симулятор із глибокою прокачкою.", "inStock": true },
+    { "id": "g13", "title": "Dead Cells", "genre": "Roguelike", "price": 449, "releaseYear": 2018, "completionHours": 50, "addedAt": "2026-02-24", "platforms": ["PC", "Switch", "PS5"], "description": "Швидкий екшн-рогалик із перманентною смертю.", "inStock": true },
+    { "id": "g14", "title": "Outer Wilds", "genre": "Adventure", "price": 549, "releaseYear": 2019, "completionHours": 28, "addedAt": "2026-02-28", "platforms": ["PC", "PS5", "Xbox"], "description": "Дослідження часової петлі у сонячній системі.", "inStock": true }
+  ],
+  "reviews": [
+    { "id": "r1", "gameId": "g1", "author": "Олег", "rating": 5, "text": "Еталон квестів." },
+    { "id": "r2", "gameId": "g2", "author": "Ірина", "rating": 5, "text": "Масштаб вражає." },
+    { "id": "r3", "gameId": "g3", "author": "Максим", "rating": 5, "text": "Свобода дій на максимумі." },
+    { "id": "r4", "gameId": "g5", "author": "Аня", "rating": 5, "text": "Чудовий арт і музика." },
+    { "id": "r5", "gameId": "g8", "author": "Дмитро", "rating": 4, "text": "Затягує на сотні годин." },
+    { "id": "r6", "gameId": "g14", "author": "Софія", "rating": 5, "text": "Унікальна механіка дослідження." }
+  ]
+}
