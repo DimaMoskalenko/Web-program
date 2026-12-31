@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог відеоігор — ЛР№9 (Варіант 7)</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html">Відеоігри</a>
+    <nav aria-label="Головна навігація">
+      <a href="./index.html" aria-current="page">Каталог</a>
+      <a href="./details.html?id=g1">Деталі</a>
+    </nav>
+    <p class="favorites-counter" data-favorites-counter aria-live="polite">У вибраному 0 ігор</p>
+  </header>
+  <main>
+    <h1>Каталог відеоігор</h1>
+    <noscript><p>Для роботи каталогу увімкніть JavaScript.</p></noscript>
+    <form class="filters-form" data-filters-form>
+      <label>Пошук <input type="search" name="query" placeholder="Назва або опис" /></label>
+      <fieldset class="filters-form__chips">
+        <legend>Категорія</legend>
+        <label><input type="radio" name="category" value="all" checked /> Усі</label>
+        <label><input type="radio" name="category" value="RPG" /> RPG</label>
+        <label><input type="radio" name="category" value="Action" /> Action</label>
+        <label><input type="radio" name="category" value="Indie" /> Indie</label>
+        <label><input type="radio" name="category" value="DLC" /> DLC</label>
+      </fieldset>
+      <label>Сортування
+        <select name="sort">
+          <option value="title-asc">За назвою (А–Я)</option>
+          <option value="price-asc">Ціна: від дешевших</option>
+          <option value="price-desc">Ціна: від дорожчих</option>
+          <option value="date-desc">Спочатку новіші</option>
+          <option value="playtime-desc">За часом проходження</option>
+        </select>
+      </label>
+      <button type="submit">Застосувати</button>
+      <button type="reset">Скинути фільтри</button>
+    </form>
+    <p data-results-status aria-live="polite"></p>
+    <section class="stats-panel" data-stats-panel aria-label="Статистика каталогу"></section>
+    <ul class="catalog-list" data-catalog-list></ul>
+  </main>
+  <template id="game-card-template">
+    <article class="game-card">
+      <img class="game-card__media" width="300" height="400" alt="" />
+      <h2 class="game-card__title"></h2>
+      <div class="game-card__meta">
+        <span class="game-card__category"></span>
+        <span class="game-card__platform"></span>
+        <span class="game-card__stock"></span>
+      </div>
+      <p class="game-card__summary"></p>
+      <p class="game-card__description" hidden></p>
+      <div class="game-card__footer">
+        <data class="game-card__price"></data>
+        <time class="game-card__date"></time>
+        <button type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+        <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+        <a class="game-card__link" href="./details.html">Детальніше</a>
+      </div>
+    </article>
+  </template>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
