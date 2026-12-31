@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Деталі гри — Каталог відеоігор</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html">Відеоігри</a>
+    <nav aria-label="Хлібні крихти">
+      <a href="./index.html">Каталог</a> /
+      <span data-breadcrumb-current aria-current="page">Деталі</span>
+    </nav>
+  </header>
+  <main>
+    <div data-details-container></div>
+    <script type="module" src="./js/details-page.js"></script>
+  </main>
+</body>
+</html>
+<section class="preview-box">
+  <h2>Відгук про гру</h2>
+  <section class="error-summary" data-feedback-summary hidden></section>
+  <p data-feedback-status aria-live="polite"></p>
+  <form class="feedback-form" data-feedback-form>
+    <div class="form-field">
+      <label for="fb-email">Електронна пошта</label>
+      <input id="fb-email" name="email" type="email" required aria-describedby="fb-email-error" />
+      <p class="form-error" data-error-for="email"></p>
+    </div>
+    <div class="form-field">
+      <label for="fb-phone">Телефон (необов'язково)</label>
+      <input id="fb-phone" name="phone" type="tel" aria-describedby="fb-phone-error" />
+      <p class="form-error" data-error-for="phone"></p>
+    </div>
+    <fieldset class="form-field">
+      <legend>Оцінка</legend>
+      <label><input type="radio" name="rating" value="5" /> 5</label>
+      <label><input type="radio" name="rating" value="4" /> 4</label>
+      <label><input type="radio" name="rating" value="3" /> 3</label>
+      <p class="form-error" data-error-for="rating"></p>
+    </fieldset>
+    <div class="form-field">
+      <label for="fb-comment">Коментар</label>
+      <textarea id="fb-comment" name="comment" required minlength="10" aria-describedby="fb-comment-error"></textarea>
+      <p class="form-error" data-error-for="comment"></p>
+    </div>
+    <div class="form-field">
+      <label><input type="checkbox" name="consent" required /> Погоджуюся з правилами публікації відгуків</label>
+      <p class="form-error" data-error-for="consent"></p>
+    </div>
+    <button type="submit">Надіслати відгук</button>
+  </form>
+  <script type="module" src="./js/feedback.js"></script>
+</section>
