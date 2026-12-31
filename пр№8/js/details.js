@@ -37,6 +37,8 @@ export function renderGameDetails(game, container) {
   title.textContent = game.title;
 
   const dl = document.createElement('dl');
+  dl.className = 'specs-grid';
+
   const rows = [
     ['Категорія', game.category],
     ['Платформа', game.platform],
