@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Witcher 3: Wild Hunt — Каталог відеоігор</title>
+  <meta name="description" content="Деталі гри The Witcher 3: Wild Hunt, системні вимоги та форма відгуку відвідувача." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header id="top">
+    <p><strong>Каталог відеоігор</strong> — Варіант 7</p>
+    <p>Студент: Москаленко Дмитро, група ін-41\2 | Викладач: Шутилєва Ольга Вікторівна</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./details.html" aria-current="page">Деталі гри</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <nav aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./index.html#category-rpg">RPG</a></li>
+        <li aria-current="page">The Witcher 3: Wild Hunt</li>
+      </ol>
+    </nav>
+
+    <h1>The Witcher 3: Wild Hunt</h1>
+
+    <nav aria-label="На цій сторінці">
+      <ul>
+        <li><a href="#overview">Опис</a></li>
+        <li><a href="#requirements">Системні вимоги</a></li>
+        <li><a href="#review-section">Відгук</a></li>
+      </ul>
+    </nav>
+
+    <figure>
+      <picture>
+        <source srcset="./images/witcher3.webp" type="image/webp" />
+        <img src="./images/game-placeholder.svg" width="800" height="450" fetchpriority="high" alt="Скріншот із гри The Witcher 3: Wild Hunt" />
+      </picture>
+      <figcaption>Кадр із гри <cite>The Witcher 3: Wild Hunt</cite></figcaption>
+    </figure>
+
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Опис</h2>
+      <p><strong>The Witcher 3: Wild Hunt</strong> — рольова гра у відкритому світі з нелінійними квестами та тактичним боєм.</p>
+      <dl>
+        <dt>Категорія</dt><dd>RPG</dd>
+        <dt>Тривалість</dt><dd><data value="115">115 год</data></dd>
+        <dt>Дата виходу</dt><dd><time datetime="2015-05-19">19 травня 2015</time></dd>
+        <dt>Наявність</dt><dd>В наявності</dd>
+      </dl>
+    </section>
+
+    <section id="requirements" aria-labelledby="requirements-heading">
+      <h2 id="requirements-heading">Системні вимоги</h2>
+      <table>
+        <caption>Системні вимоги для ПК</caption>
+        <thead>
+          <tr>
+            <th scope="col">Параметр</th>
+            <th scope="col">Мінімальні</th>
+            <th scope="col">Рекомендовані</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Процесор</th>
+            <td>Intel Core i5-2500K</td>
+            <td>Intel Core i7-3770</td>
+          </tr>
+          <tr>
+            <th scope="row">Оперативна пам'ять</th>
+            <td><data value="6">6 ГБ</data></td>
+            <td><data value="8">8 ГБ</data></td>
+          </tr>
+          <tr>
+            <th scope="row">Відеокарта</th>
+            <td>GTX 660</td>
+            <td>GTX 770</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="review-section" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук</h2>
+      <form id="review-form" action="./details.html" method="get" autocomplete="on">
+        <p>
+          <label for="reviewer-name">Ім'я</label>
+          <input id="reviewer-name" name="reviewerName" type="text" required minlength="2" maxlength="80" autocomplete="name" />
+        </p>
+
+        <p>
+          <label for="reviewer-email">Електронна пошта</label>
+          <input id="reviewer-email" name="reviewerEmail" type="email" required autocomplete="email" />
+        </p>
+
+        <p>
+          <label for="reviewer-phone">Телефон (необов'язково)</label>
+          <input id="reviewer-phone" name="reviewerPhone" type="tel" pattern="\+?[0-9\s\-]{7,18}" autocomplete="tel" aria-describedby="reviewer-phone-hint" />
+          <span id="reviewer-phone-hint">Формат: +380XXXXXXXXX або 7–18 цифр і дефісів.</span>
+        </p>
+
+        <p>
+          <label for="played-platform">Платформа, на якій грали</label>
+          <input id="played-platform" name="playedPlatform" type="text" list="platforms-list" required />
+          <datalist id="platforms-list">
+            <option value="PC (Steam)"></option>
+            <option value="PC (GOG)"></option>
+            <option value="PlayStation 5"></option>
+            <option value="Xbox Series X|S"></option>
+            <option value="Nintendo Switch"></option>
+          </datalist>
+        </p>
+
+        <fieldset>
+          <legend>Оцінка</legend>
+          <label><input type="radio" name="rating" value="1" required /> 1</label>
+          <label><input type="radio" name="rating" value="2" /> 2</label>
+          <label><input type="radio" name="rating" value="3" /> 3</label>
+          <label><input type="radio" name="rating" value="4" /> 4</label>
+          <label><input type="radio" name="rating" value="5" /> 5</label>
+        </fieldset>
+
+        <p>
+          <label for="review-comment">Коментар</label>
+          <textarea id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500"></textarea>
+        </p>
+
+        <p>
+          <label>
+            <input id="review-rules" name="acceptRules" type="checkbox" value="1" required />
+            Погоджуюся з правилами публікації відгуків
+          </label>
+        </p>
+
+        <button type="submit">Надіслати відгук</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>
+      Автор: Москаленко Дмитро, група ін-41\2 |
+      <a href="./admin.html">Адміністрування (навчальна імітація)</a> |
+      <a href="https://github.com/DimaMoskalenko/Web-program">DimaMoskalenko/Web-program</a>
+    </p>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота № 4.</small></p>
+  </footer>
+</body>
+</html>
