@@ -1,0 +1,17 @@
+{
+  "name": "web-program-lab14",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "api": "json-server api/db.json --port 3000",
+    "checks": "tsc && node js/checks.js"
+  },
+  "devDependencies": {
+    "json-server": "^1.0.0-beta.15",
+    "typescript": "^5.9.3"
+  }
+}
