@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог відеоігор — ЛР№14</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html" aria-current="page">Каталог</a>
+    <a href="./details.html?id=g1">Деталі g1</a>
+    <a href="./details.html?id=x9">Тест 404</a>
+    <a href="./index.html?source=mock">Режим mock</a>
+    <p data-favorites-counter aria-live="polite">У вибраному 0 ігор</p>
+  </header>
+  <main>
+    <h1>Каталог відеоігор</h1>
+    <form data-filters-form>
+      <label>Пошук <input type="search" name="query"></label>
+      <fieldset>
+        <legend>Платформа</legend>
+        <label><input type="radio" name="platform" value="all" checked> Усі</label>
+        <label><input type="radio" name="platform" value="PC"> PC</label>
+        <label><input type="radio" name="platform" value="PS5"> PS5</label>
+        <label><input type="radio" name="platform" value="Xbox"> Xbox</label>
+        <label><input type="radio" name="platform" value="Switch"> Switch</label>
+      </fieldset>
+      <label>Сортування
+        <select name="sort">
+          <option value="title-asc">Назва (А–Я)</option>
+          <option value="price-asc">Ціна ↑</option>
+          <option value="price-desc">Ціна ↓</option>
+          <option value="date-desc">Новіші</option>
+        </select>
+      </label>
+      <button type="submit">Застосувати</button>
+      <button type="reset">Скинути</button>
+    </form>
+    <p data-results-status role="status" aria-live="polite">Завантаження…</p>
+    <section class="state-box state-box--error" data-error-box role="alert" hidden>
+      <p data-error-message></p>
+      <button type="button" data-retry-button>Спробувати ще раз</button>
+    </section>
+    <section class="state-box" data-empty-box hidden>
+      <p data-empty-message></p>
+      <button type="button" data-empty-reset>Скинути фільтри</button>
+    </section>
+    <section data-stats-panel></section>
+    <ul class="catalog-list" data-catalog-list aria-busy="true"></ul>
+  </main>
+  <template id="game-card-template">
+    <li class="catalog-item">
+      <article class="game-card">
+        <img class="game-card__media" width="300" height="400" alt="">
+        <h2 class="game-card__title"></h2>
+        <div>
+          <span class="game-card__category"></span>
+          <span class="game-card__platform"></span>
+          <span class="game-card__stock"></span>
+        </div>
+        <p class="game-card__summary"></p>
+        <p class="game-card__description" hidden></p>
+        <div>
+          <data class="game-card__price"></data>
+          <time class="game-card__date"></time>
+          <button type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+          <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+          <button type="button" data-action="mark-completed" aria-pressed="false">Позначити пройденою</button>
+          <a class="game-card__link" href="./details.html">Детальніше</a>
+        </div>
+      </article>
+    </li>
+  </template>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
