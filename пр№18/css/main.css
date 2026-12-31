@@ -1,0 +1,23 @@
+@layer reset, base, components, utilities;
+@layer base {
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; color: #1f2328; }
+  main { padding: 1rem; max-width: 72rem; margin: 0 auto; }
+}
+@layer components {
+  .site-header { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; border-bottom: 1px solid #d0d7de; }
+  .catalog-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .game-card { border: 1px solid #d0d7de; border-radius: 0.5rem; padding: 1rem; display: grid; gap: 0.5rem; min-height: 22rem; box-sizing: border-box; }
+  .game-card__media { width: 100%; height: 10rem; object-fit: cover; border-radius: 0.25rem; background: #eaeef2; }
+  .state-box { border: 1px solid #d0d7de; border-radius: 0.5rem; padding: 1rem; margin: 1rem 0; background: #f6f8fa; }
+  .state-box--error { border-color: #cf222e; background: #ffebe9; color: #82071e; }
+  .skeleton-card { border: 1px solid #d0d7de; border-radius: 0.5rem; padding: 1rem; display: grid; gap: 0.75rem; min-height: 22rem; box-sizing: border-box; }
+  .skeleton-block { background: #eaeef2; border-radius: 0.25rem; animation: skeleton-pulse 1.4s ease-in-out infinite; }
+  .skeleton-block--media { height: 10rem; }
+  .skeleton-block--title { height: 1.25rem; width: 70%; }
+  .skeleton-block--text { height: 0.9rem; width: 100%; }
+  .skeleton-block--price { height: 1.1rem; width: 35%; margin-top: auto; }
+  @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-block { animation: none; }
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+js/
+api/db.json
+.DS_Store
