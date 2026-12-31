@@ -1,0 +1,14 @@
+{
+  "name": "web-program-lab13",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

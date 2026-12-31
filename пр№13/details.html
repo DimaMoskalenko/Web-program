@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Деталі гри — ЛР№13</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="./index.html">Каталог</a>
+    <a href="./details.html?id=g1">Гра g1</a>
+    <a href="./details.html?id=x9">Тест 404</a>
+  </header>
+  <main data-details-container aria-busy="true">Завантаження…</main>
+  <template id="game-card-template">
+    <li class="catalog-item">
+      <article class="game-card">
+        <img class="game-card__media" width="300" height="400" alt="" />
+        <h2 class="game-card__title"></h2>
+        <div>
+          <span class="game-card__category"></span>
+          <span class="game-card__platform"></span>
+          <span class="game-card__stock"></span>
+        </div>
+        <p class="game-card__summary"></p>
+        <p class="game-card__description" hidden></p>
+        <div>
+          <data class="game-card__price"></data>
+          <time class="game-card__date"></time>
+          <button type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+          <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+          <button type="button" data-action="mark-completed" aria-pressed="false">Позначити пройденою</button>
+          <a class="game-card__link" href="./details.html">Детальніше</a>
+        </div>
+      </article>
+    </li>
+  </template>
+  <script type="module" src="./js/details-page.js"></script>
+</body>
+</html>
