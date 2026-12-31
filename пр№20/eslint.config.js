@@ -9,6 +9,8 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
+    files: ['src/**/*.ts', 'tests/*.ts', 'tests/**/*.test.ts'],
+    ignores: ['tests/node/**'],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
@@ -40,9 +42,8 @@ export default defineConfig(
     languageOptions: {
       globals: globals.node,
       parserOptions: {
-        projectService: {
-          defaultProject: './tsconfig.node.json',
-        },
+        projectService: false,
+        project: './tsconfig.node.json',
         tsconfigRootDir: import.meta.dirname,
       },
     },
