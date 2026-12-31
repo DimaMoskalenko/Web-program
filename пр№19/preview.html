@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Каталог відеоігор — Варіант 7</title>
+  <script>
+    try {
+      const t = localStorage.getItem('video-games:theme:v1');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f4f6fb, #0f131a);
+      --surface: light-dark(#ffffff, #171d28);
+      --surface-2: light-dark(#eef2f8, #1f2735);
+      --text: light-dark(#141821, #eef2f8);
+      --muted: light-dark(#586274, #9aa6ba);
+      --border: light-dark(#d8e0ec, #2a3447);
+      --accent: light-dark(#2457d6, #729bff);
+      --accent-text: #ffffff;
+      --ok: light-dark(#147d4b, #49d18c);
+      --radius: 14px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--surface) 88%, transparent); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent); color: var(--accent-text); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .theme-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--surface-2); }
+    .theme-group button { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .theme-group button[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+    .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
+    .toolbar { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: var(--radius); }
+    @media (max-width: 760px) { .toolbar { grid-template-columns: 1fr 1fr; } }
+    input, select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.92rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 0.9rem; }
+    .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+    .card h2 { margin: 0; font-size: 1.08rem; }
+    .price { font-weight: 800; white-space: nowrap; }
+    .meta { color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; }
+    .desc { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border); }
+    dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 20px; max-width: 460px; width: calc(100% - 32px); }
+    form.modal-form { display: grid; gap: 12px; }
+    label { display: grid; gap: 4px; font-size: 0.88rem; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    #status { min-height: 20px; font-size: 0.9rem; color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span>Каталог відеоігор</span><span class="badge">Варіант 7</span></div>
+    <div class="header-actions">
+      <div class="theme-group" role="group" aria-label="Тема оформлення">
+        <button type="button" data-theme-btn="system">Авто</button>
+        <button type="button" data-theme-btn="light">Світла</button>
+        <button type="button" data-theme-btn="dark">Темна</button>
+      </div>
+      <button id="favOnlyBtn" class="btn" type="button" aria-pressed="false">Вибране: <strong id="favCount">0</strong></button>
+      <button id="openAddBtn" class="btn primary" type="button">+ Додати гру</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Пошук за назвою або описом..." />
+      <select id="genreSelect" aria-label="Жанр">
+        <option value="all">Усі жанри</option>
+        <option value="RPG">RPG</option>
+        <option value="Action">Action</option>
+        <option value="Metroidvania">Metroidvania</option>
+        <option value="Roguelike">Roguelike</option>
+        <option value="Strategy">Strategy</option>
+      </select>
+      <select id="sortSelect" aria-label="Сортування">
+        <option value="title">Назва (А–Я)</option>
+        <option value="price-asc">Ціна: дешевші</option>
+        <option value="price-desc">Ціна: дорожчі</option>
+        <option value="year-desc">Рік: новіші</option>
+      </select>
+      <button id="resetBtn" class="btn" type="button">Скинути</button>
+    </section>
+    <div class="stats" id="statsBar"></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section class="grid" id="catalogGrid"></section>
+  </main>
+  <dialog id="addDialog">
+    <form method="dialog" class="modal-form" id="addForm">
+      <h2 style="margin:0;">Нова гра</h2>
+      <label>Назва <input name="title" required /></label>
+      <label>Жанр
+        <select name="genre">
+          <option value="RPG">RPG</option>
+          <option value="Action">Action</option>
+          <option value="Metroidvania">Metroidvania</option>
+          <option value="Roguelike">Roguelike</option>
+          <option value="Strategy">Strategy</option>
+        </select>
+      </label>
+      <label>Ціна (грн) <input name="price" type="number" min="0" value="799" required /></label>
+      <label>Рік <input name="year" type="number" min="1980" max="2027" value="2026" required /></label>
+      <label>Опис <input name="description" required /></label>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="cancelAddBtn">Скасувати</button>
+        <button class="btn primary" type="submit">Зберегти</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const FAV_KEY = 'video-games:favorites:v1';
+    const THEME_KEY = 'video-games:theme:v1';
+    const STATUS_KEY = 'video-games:statuses:v1';
+    const INITIAL_GAMES = [
+      { id: 'g1', title: 'Відьмак 3: Дикий Гін', genre: 'RPG', price: 599, year: 2015, platforms: ['PC', 'PS5', 'Switch'], description: 'Відкритий світ та сюжетні рішення.' },
+      { id: 'g2', title: 'Elden Ring', genre: 'RPG', price: 1499, year: 2022, platforms: ['PC', 'PS5', 'Xbox'], description: 'Темне фентезі від FromSoftware.' },
+      { id: 'g3', title: "Baldur's Gate 3", genre: 'RPG', price: 899, year: 2023, platforms: ['PC', 'PS5'], description: 'Покрокова рольова гра.' },
+      { id: 'g4', title: 'Cyberpunk 2077', genre: 'Action', price: 999, year: 2020, platforms: ['PC', 'PS5', 'Xbox'], description: 'Кіберпанк-екшн у Найт-Сіті.' },
+      { id: 'g5', title: 'Hollow Knight', genre: 'Metroidvania', price: 349, year: 2017, platforms: ['PC', 'Switch'], description: 'Атмосферна метроїдванія.' },
+      { id: 'g6', title: 'Hades II', genre: 'Roguelike', price: 699, year: 2024, platforms: ['PC', 'Switch'], description: 'Динамічний рогалик.' },
+      { id: 'g7', title: 'Factorio', genre: 'Strategy', price: 649, year: 2020, platforms: ['PC', 'Switch'], description: 'Автоматизація виробничих ланцюгів.' }
+    ];
+    let games = [...INITIAL_GAMES];
+    let favOnly = false;
+    const readJson = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
+    const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+    let favorites = new Set(Array.isArray(readJson(FAV_KEY, [])) ? readJson(FAV_KEY, []).filter(x => typeof x === 'string') : []);
+    let statuses = readJson(STATUS_KEY, {});
+    function applyThemeButtons() {
+      const cur = localStorage.getItem(THEME_KEY) || 'system';
+      document.querySelectorAll('[data-theme-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === cur)));
+    }
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
+      const m = b.dataset.themeBtn;
+      if (m === 'light' || m === 'dark') { document.documentElement.dataset.theme = m; localStorage.setItem(THEME_KEY, m); }
+      else { delete document.documentElement.dataset.theme; localStorage.removeItem(THEME_KEY); }
+      applyThemeButtons();
+    }));
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const genre = genreSelect.value;
+      const sort = sortSelect.value;
+      const list = games.filter(g => (genre === 'all' || g.genre === genre) && (!favOnly || favorites.has(g.id)) && (!q || `${g.title} ${g.description}`.toLowerCase().includes(q)));
+      list.sort((a, b) => sort === 'price-asc' ? a.price - b.price : sort === 'price-desc' ? b.price - a.price : sort === 'year-desc' ? b.year - a.year : a.title.localeCompare(b.title, 'uk'));
+      favCount.textContent = String(favorites.size);
+      const avg = list.length ? Math.round(list.reduce((s, g) => s + g.price, 0) / list.length) : 0;
+      statsBar.innerHTML = `<span class="stat-pill">Показано: <strong>${list.length}</strong></span><span class="stat-pill">Середня ціна: <strong>${avg} грн</strong></span><span class="stat-pill">Пройдено: <strong>${Object.values(statuses).filter(v => v === 'completed').length}</strong></span>`;
+      catalogGrid.innerHTML = list.length ? '' : '<p style="color:var(--muted)">Нічого не знайдено.</p>';
+      list.forEach(g => {
+        const isFav = favorites.has(g.id);
+        const st = statuses[g.id] || 'backlog';
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `<div class="card-top"><h2>${g.title}</h2><span class="price">${g.price} грн</span></div><div class="meta"><span class="tag">${g.genre}</span><span class="tag">${g.year}</span>${g.platforms.map(p => `<span class="tag">${p}</span>`).join('')}</div><p class="desc">${g.description}</p><div class="card-footer"><select data-status-id="${g.id}"><option value="backlog" ${st==='backlog'?'selected':''}>Відкладено</option><option value="playing" ${st==='playing'?'selected':''}>Граю</option><option value="completed" ${st==='completed'?'selected':''}>Пройдено</option></select><button class="btn" type="button" aria-pressed="${isFav}" data-fav-id="${g.id}">${isFav?'★ У вибраному':'☆ Вибране'}</button></div>`;
+        catalogGrid.append(card);
+      });
+    }
+    catalogGrid.addEventListener('click', e => { const b = e.target.closest('[data-fav-id]'); if (!b) return; const id = b.dataset.favId; favorites.has(id) ? favorites.delete(id) : favorites.add(id); writeJson(FAV_KEY, [...favorites].sort()); status.textContent = 'Вибране збережено.'; render(); });
+    catalogGrid.addEventListener('change', e => { const s = e.target.closest('[data-status-id]'); if (!s) return; statuses[s.dataset.statusId] = s.value; writeJson(STATUS_KEY, statuses); status.textContent = 'Статус збережено.'; render(); });
+    favOnlyBtn.addEventListener('click', () => { favOnly = !favOnly; favOnlyBtn.setAttribute('aria-pressed', String(favOnly)); render(); });
+    resetBtn.addEventListener('click', () => { searchInput.value = ''; genreSelect.value = 'all'; sortSelect.value = 'title'; favOnly = false; favOnlyBtn.setAttribute('aria-pressed', 'false'); render(); });
+    [searchInput, genreSelect, sortSelect].forEach(el => el.addEventListener('input', render));
+    openAddBtn.addEventListener('click', () => addDialog.showModal());
+    cancelAddBtn.addEventListener('click', () => addDialog.close());
+    addForm.addEventListener('submit', e => { e.preventDefault(); const fd = new FormData(addForm); games.unshift({ id: `g${Date.now()}`, title: String(fd.get('title')||'').trim(), genre: String(fd.get('genre')||'RPG'), price: Number(fd.get('price')||0), year: Number(fd.get('year')||2026), platforms: ['PC'], description: String(fd.get('description')||'').trim() }); addForm.reset(); addDialog.close(); render(); });
+    window.addEventListener('storage', e => { if (e.key === FAV_KEY) favorites = new Set(readJson(FAV_KEY, [])); if (e.key === STATUS_KEY) statuses = readJson(STATUS_KEY, {}); if (e.key === THEME_KEY) applyThemeButtons(); render(); });
+    applyThemeButtons();
+    render();
+  </script>
+</body>
+</html>
